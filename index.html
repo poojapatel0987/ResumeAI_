@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ResumeAI - Intelligent Resume Analyzer</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+    margin: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg, #eef2ff, #f5f3ff, #e0f2fe);
+    background-attachment: fixed;
+    color: #1e293b;
+}
+
+        header {
+    background: linear-gradient(135deg, #4338ca, #7c3aed, #2563eb);
+    color: white;
+    text-align: center;
+    padding: 45px 20px;
+    box-shadow: 0 8px 25px rgba(67, 56, 202, 0.2);
+}
+
+        header h1 {
+            font-size: 38px;
+            margin-bottom: 10px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 0 15px;
+        }
+
+        .card {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 35px;
+    border-radius: 20px;
+    box-shadow: 0 10px 35px rgba(79, 70, 229, 0.12);
+    text-align: center;
+    border: 1px solid #e0e7ff;
+    margin-bottom: 25px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 40px rgba(79, 70, 229, 0.18);
+}
+        .card h2 {
+            color: #1e3a8a;
+        }
+
+        input[type="file"] {
+    display: block;
+    margin: 25px auto;
+    padding: 20px;
+    width: 100%;
+    background: #f5f3ff;
+    border: 2px dashed #8b5cf6;
+    border-radius: 12px;
+    color: #4338ca;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+input[type="file"]:hover {
+    background: #ede9fe;
+    border-color: #6366f1;
+}
+
+        button {
+    background: linear-gradient(135deg, #6366f1, #9333ea);
+    color: white;
+    border: none;
+    padding: 15px 35px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 5px 15px rgba(99, 102, 241, 0.3);
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(147, 51, 234, 0.4);
+}
+
+        .features {
+            margin-top: 30px;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        .features h2 {
+            color: #1e3a8a;
+        }
+
+        .features li {
+            margin: 12px 0;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 35px;
+            padding: 20px;
+            color: #64748b;
+        }
+
+        .dashboard-grid > div {
+    text-align: center !important;
+}
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>ResumeAI</h1>
+    <p>Intelligent Resume Analyzer Using Natural Language Processing</p>
+</header>
+
+<div class="container">
+
+    <div class="card">
+        <h2>Analyze Your Resume</h2>
+
+        <p>Upload your resume and discover suitable career opportunities.</p>
+
+        <form action="/" method="POST" enctype="multipart/form-data">
+
+            <input type="file"
+                   name="resume"
+                   accept=".pdf,.docx,.txt"
+                   required>
+
+            <button type="submit">Analyze Resume</button>
+
+        </form>
+    </div>
+
+{% if error %}
+<div class="card" style="margin-bottom: 20px;">
+    <p style="color: red;">{{ error }}</p>
+</div>
+{% endif %}
+
+{% if best_job %}
+<div class="card" style="margin-bottom: 20px;">
+
+    <h2>📊 Resume Analysis Dashboard</h2>
+
+    <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+
+        <div style="flex: 1; padding: 20px; background: #dbeafe; border-radius: 10px; text-align: center;">
+    <h3>Total Skills Detected</h3>
+    <h2>{{ total_skills }}</h2>
+</div>
+
+        <div style="flex: 1; padding: 20px; background: #dcfce7; border-radius: 10px;">
+            <h3>Best Job Match</h3>
+            <h2>{{ best_job }}</h2>
+        </div>
+
+        <div style="flex: 1; padding: 20px; background: #fef3c7; border-radius: 10px;">
+            <h3>Highest Match Score</h3>
+            <h2>{{ highest_score }}%</h2>
+        </div>
+
+    </div>
+</div>
+{% endif %}
+
+{% if extracted_text %}
+<div class="card" style="margin-bottom: 20px;">
+    <details>
+        <summary style="cursor: pointer; color: #2563eb; font-weight: bold;">
+            📄 Show / Hide Extracted Resume Text
+        </summary>
+
+        <p style="white-space: pre-wrap; text-align: left;">
+            {{ extracted_text }}
+        </p>
+    </details>
+</div>
+{% endif %}
+
+{% if processed_words %}
+<div class="card" style="margin-bottom: 20px;">
+
+    <details>
+        <summary style="cursor: pointer; color: #2563eb; font-weight: bold;">
+            🧠 Show / Hide NLTK Processed Words
+        </summary>
+
+        <p style="text-align: left; line-height: 1.8;">
+            {{ processed_words | join(", ") }}
+        </p>
+    </details>
+
+</div>
+{% endif %}
+
+{% if detected_skills %}
+<div class="card" style="margin-bottom: 20px;">
+    <h2>Detected Resume Skills</h2>
+    <p>{{ detected_skills | join(", ") }}</p>
+</div>
+{% endif %}
+
+{% if job_recommendations %}
+<div class="card" style="margin-bottom: 20px; text-align: left;">
+    <h2>Recommended Job Roles</h2>
+
+    {% for job in job_recommendations %}
+    <div style="padding: 15px; border-bottom: 1px solid #ddd;">
+        <h3>{{ job.role }}</h3>
+
+        <p><strong>Skill Match:</strong> {{ job.score }}%</p>
+        <div style="background: #e5e7eb; border-radius: 10px; height: 14px; margin: 10px 0 15px; overflow: hidden;">
+
+    <div style="
+        width: {{ job.score }}%;
+        height: 100%;
+        background: {% if job.score >= 80 %}#16a34a{% elif job.score >= 50 %}#f59e0b{% else %}#ef4444{% endif %};
+        border-radius: 10px;
+    "></div>
+
+</div>
+
+        <p><strong>Matched Skills:</strong>
+            {{ job.matched | join(", ") if job.matched else "None" }}
+        </p>
+
+        <p><strong>Skill Gap Analysis (Missing Skills):</strong>
+            {{ job.missing | join(", ") if job.missing else "None" }}
+        </p>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+{% if suggestions %}
+<div class="card" style="margin-bottom: 20px; text-align: left;">
+    <h2>Resume Improvement Suggestions</h2>
+
+    <ul>
+        {% for suggestion in suggestions %}
+            <li>{{ suggestion }}</li>
+        {% endfor %}
+    </ul>
+</div>
+{% endif %}
+
+<div class="features">
+
+        <ul>
+            <li>AI-Assisted Resume Analysis</li>
+            <li>Automatic Skill Extraction</li>
+            <li>NLP-Based Text Processing</li>
+            <li>Suitable Job Role Recommendations</li>
+            <li>Skill Gap Analysis</li>
+            <li>Resume Improvement Suggestions</li>
+        </ul>
+    </div>
+
+</div>
+
+<footer>
+    <p>ResumeAI | Intelligent Career Recommendation System</p>
+</footer>
+
+</body>
+</html>
